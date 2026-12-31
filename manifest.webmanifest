@@ -1,0 +1,10 @@
+{
+  "name": "FORGE Fitness & Nutrition",
+  "short_name": "FORGE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f6",
+  "theme_color": "#16865b",
+  "description": "A simple personal food diary and three-day workout planner."
+}

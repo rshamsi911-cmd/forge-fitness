@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16865b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FORGE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>FORGE — Fitness & Nutrition</title>
+<style>
+:root{--green:#16865b;--dark:#174c36;--pale:#e9f6ef;--bg:#f5f8f6;--muted:#64736b;--line:#e2eae5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17251d;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:white;padding:calc(15px + env(safe-area-inset-top)) 18px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:var(--green)}.tag{font-size:10px;color:var(--muted);letter-spacing:1px}
+main{max-width:650px;margin:auto;padding:16px 14px 100px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#eaf0ec;padding:5px;border-radius:14px;margin-bottom:16px}
+.tabs button{border:0;background:transparent;padding:11px 2px;border-radius:10px;color:#52645a;font-weight:650;font-size:13px}.tabs button.active{background:white;color:var(--green);box-shadow:0 1px 4px #0001}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #153b2510}
+.hero{background:var(--pale);border:0}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.8px;color:var(--green)}h1{font-size:25px;margin:7px 0;color:var(--dark)}h2{font-size:19px;margin:4px 0 12px}p{line-height:1.45;color:#52645a;margin:6px 0}.muted{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f7faf8;border-radius:13px;padding:13px}.stat b{display:block;font-size:21px;color:var(--dark);margin:5px 0}
+button,.btn{cursor:pointer} .primary{background:var(--green);color:white;border:0;border-radius:12px;padding:12px 15px;font-weight:700;width:100%;font-size:15px}
+.secondary{background:var(--pale);color:var(--dark);border:0;border-radius:10px;padding:10px 12px;font-weight:650}
+.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.grow{flex:1;min-width:0}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #d6e1da;border-radius:11px;background:white;font:inherit;color:#17251d}textarea{min-height:85px}
+form{margin-top:12px}.pill{font-size:12px;background:var(--pale);color:var(--dark);padding:6px 9px;border-radius:20px;white-space:nowrap}
+.daytabs{display:flex;gap:7px;margin:12px 0}.daytabs button{flex:1;border:1px solid var(--line);background:white;border-radius:10px;padding:10px 4px;font-weight:650}.daytabs button.active{background:var(--green);color:white;border-color:var(--green)}
+.check{width:20px;height:20px;accent-color:var(--green)}.progress{height:8px;background:#dcebe1;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green)}
+navfoot{display:none}footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:11px;color:var(--muted)}
+.notice{background:#fff8e8;border:1px solid #f1dfb6;padding:12px;border-radius:12px;font-size:13px;color:#68542a;line-height:1.45}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><div><div class="logo">FORGE</div><div class="tag">YOUR HEALTH. YOUR STRENGTH.</div></div><div style="font-size:25px">🌿</div></header>
+<main>
+<div class="tabs" role="tablist">
+<button class="active" data-tab="home">Home</button><button data-tab="food">Food</button><button data-tab="train">Train</button><button data-tab="progress">Progress</button>
+</div>
+<section id="home">
+<div class="card hero"><div class="eyebrow">WELCOME TO FORGE</div><h1>Build healthy habits.</h1><p>Small improvements every day make a stronger you.</p><div class="grid" style="margin-top:14px"><div class="stat"><span class="muted">Weekly plan</span><b>3 days</b><span class="muted">Strength training</span></div><div class="stat"><span class="muted">Sleep goal</span><b>8–10 hrs</b><span class="muted">Every night</span></div></div></div>
+<div class="card"><h2>Your weekly plan</h2><div class="row"><div class="grow"><b>Monday</b><div class="muted">Workout A · Full body strength</div></div><span class="pill">Train</span></div><div class="row"><div class="grow"><b>Wednesday</b><div class="muted">Workout B · Full body balance</div></div><span class="pill">Train</span></div><div class="row"><div class="grow"><b>Friday</b><div class="muted">Workout C · Muscle building</div></div><span class="pill">Train</span></div><button class="primary" onclick="showTab('train')">Open training plan</button></div>
+<div class="card"><h2>Today's food diary</h2><div class="eyebrow">ESTIMATED FOOD ENERGY LOGGED</div><h1 id="homeCalories">0 kcal</h1><p class="muted" id="homeFoodCount">0 food entries recorded</p><button class="secondary" onclick="showTab('food')">Open food diary</button></div>
+<div class="card"><h2>Water tracker</h2><p>Glasses logged today: <b id="waterCount">0</b></p><div class="row"><button class="secondary" onclick="changeWater(-1)">− Remove</button><button class="primary" style="width:auto;flex:1" onclick="changeWater(1)">＋ Add a glass</button></div></div>
+<div class="notice">This app is a habit and activity tracker, not a medical tool or a weight-loss prescription.</div>
+</section>
+<section id="food" class="hidden">
+<div class="card"><h2>Nutrition diary</h2><div class="eyebrow">ESTIMATED FOOD ENERGY LOGGED</div><h1 id="foodCalories">0 kcal</h1><p class="muted">A record of what you eat—not a daily calorie limit.</p></div>
+<div class="card"><h2>Add food</h2><form id="foodForm"><label for="meal">Meal</label><select id="meal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select><label for="foodName">Food name</label><input id="foodName" required placeholder="e.g. Eggs and toast"><label for="foodCals">Estimated calories (optional)</label><input id="foodCals" type="number" min="0" placeholder="e.g. 350"><button class="primary" style="margin-top:14px">＋ Add food</button></form></div>
+<div class="card"><h2>Today's food entries</h2><div id="foodList"><p class="muted">Your food diary is empty.</p></div></div>
+</section>
+<section id="train" class="hidden">
+<div class="card"><h2>Training planner</h2><p>Three sessions per week, with recovery between them.</p><div class="daytabs"><button class="active" data-day="Monday">Mon</button><button data-day="Wednesday">Wed</button><button data-day="Friday">Fri</button></div><div class="eyebrow" id="workoutFocus"></div><h1 id="workoutName">Workout A</h1><p id="workoutProgress" class="muted"></p><div class="progress"><span id="workoutBar" style="width:0%"></span></div><div id="exerciseList" style="margin-top:10px"></div><button class="secondary" style="width:100%;margin-top:12px" onclick="completeWorkout()">Complete all exercises</button></div>
+<div class="notice">Warm up for 5–10 minutes. Use controlled technique and comfortable resistance. Ask a qualified trainer to check unfamiliar exercises. Stop if you feel pain.</div>
+</section>
+<section id="progress" class="hidden">
+<div class="card"><h2>Your progress</h2><div class="grid"><div class="stat"><span class="muted">Exercises checked</span><b id="totalDone">0</b></div><div class="stat"><span class="muted">Food entries</span><b id="totalFoods">0</b></div></div></div>
+<div class="card"><h2>Training records</h2><div id="records"></div></div>
+<div class="card"><h2>Personal notes</h2><textarea id="notes" placeholder="How did your workout feel? What did you improve?"></textarea><button class="primary" style="margin-top:10px" onclick="saveNotes()">Save notes</button><p class="muted" id="notesStatus"></p></div>
+</section>
+</main>
+<footer>FORGE · HEALTH FIRST · Your entries are saved on this device</footer>
+<script>
+const plans={
+Monday:{name:"Workout A",focus:"FULL BODY · STRENGTH",items:[["Squats","3 × 8–12"],["Bench press or push-ups","3 × 8–12"],["Lat pulldown","3 × 10–12"],["Dumbbell shoulder press","2 × 10"],["Plank","3 × 30–45 sec"]]},
+Wednesday:{name:"Workout B",focus:"FULL BODY · BALANCE",items:[["Romanian deadlift","3 × 8–10"],["Incline dumbbell press","3 × 10"],["Seated cable row","3 × 10–12"],["Lunges","2 × 10 each leg"],["Biceps curls","2 × 12"],["Dead bug","3 × 10"]]},
+Friday:{name:"Workout C",focus:"FULL BODY · MUSCLE BUILDING",items:[["Goblet squat","3 × 10–12"],["Assisted pull-ups","3 × 6–10"],["Dumbbell bench press","3 × 10"],["Hip thrust","3 × 10–12"],["Lateral raises","2 × 12"],["Triceps pushdown","2 × 12"]]}
+};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let foods=get("forgeFoods",[]), done=get("forgeDone",{}), water=get("forgeWater",0), notes=get("forgeNotes","");
+let selectedDay="Monday";
+function persist(){localStorage.setItem("forgeFoods",JSON.stringify(foods));localStorage.setItem("forgeDone",JSON.stringify(done));localStorage.setItem("forgeWater",water);localStorage.setItem("forgeNotes",JSON.stringify(notes))}
+function showTab(t){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(t).classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));render()}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+document.querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{selectedDay=b.dataset.day;document.querySelectorAll("[data-day]").forEach(x=>x.classList.toggle("active",x===b));renderWorkout()}));
+function total(){return foods.reduce((s,f)=>s+(Number(f.calories)||0),0)}
+function renderFood(){document.getElementById("foodCalories").textContent=total().toLocaleString()+" kcal";document.getElementById("homeCalories").textContent=total().toLocaleString()+" kcal";document.getElementById("homeFoodCount").textContent=foods.length+" food entries recorded";document.getElementById("totalFoods").textContent=foods.length;let list=document.getElementById("foodList");list.innerHTML="";if(!foods.length){list.innerHTML='<p class="muted">Your food diary is empty.</p>';return}foods.forEach((f,i)=>{let r=document.createElement("div");r.className="row";let d=document.createElement("div");d.className="grow";let b=document.createElement("b");b.textContent=f.name;let p=document.createElement("div");p.className="muted";p.textContent=f.meal;d.append(b,p);let val=document.createElement("span");val.className="pill";val.textContent=f.calories?f.calories+" kcal":"Not entered";let del=document.createElement("button");del.className="secondary";del.textContent="Remove";del.onclick=()=>{foods.splice(i,1);persist();render()};r.append(d,val,del);list.append(r)})}
+document.getElementById("foodForm").addEventListener("submit",e=>{e.preventDefault();foods.push({name:document.getElementById("foodName").value.trim(),meal:document.getElementById("meal").value,calories:Math.max(0,Number(document.getElementById("foodCals").value)||0)});e.target.reset();persist();render()});
+function renderWorkout(){let p=plans[selectedDay],arr=done[selectedDay]||[];document.getElementById("workoutName").textContent=p.name;document.getElementById("workoutFocus").textContent=p.focus;document.getElementById("workoutProgress").textContent=arr.length+" of "+p.items.length+" exercises completed";document.getElementById("workoutBar").style.width=(arr.length/p.items.length*100)+"%";let list=document.getElementById("exerciseList");list.innerHTML="";p.items.forEach((it,i)=>{let r=document.createElement("label");r.className="row";r.style.margin=0;let c=document.createElement("input");c.type="checkbox";c.className="check";c.checked=arr.includes(i);c.onchange=()=>{let a=done[selectedDay]||[];done[selectedDay]=c.checked?[...a,i]:a.filter(x=>x!==i);persist();renderWorkout();renderProgress()};let d=document.createElement("div");d.className="grow";let b=document.createElement("b");b.textContent=it[0];let s=document.createElement("div");s.className="muted";s.textContent=it[1];d.append(b,s);r.append(c,d);list.append(r)})}
+function completeWorkout(){done[selectedDay]=plans[selectedDay].items.map((_,i)=>i);persist();render()}
+function changeWater(n){water=Math.max(0,water+n);persist();render()}
+function renderProgress(){let n=Object.values(done).reduce((s,a)=>s+a.length,0);document.getElementById("totalDone").textContent=n;let r=document.getElementById("records");r.innerHTML="";Object.keys(plans).forEach(day=>{let d=document.createElement("div");d.className="row";let x=document.createElement("span");x.className="grow";x.textContent=day;let y=document.createElement("span");y.className="pill";y.textContent=(done[day]||[]).length+"/"+plans[day].items.length;d.append(x,y);r.append(d)})}
+function render(){renderFood();renderWorkout();renderProgress();document.getElementById("waterCount").textContent=water}
+function saveNotes(){notes=document.getElementById("notes").value;persist();document.getElementById("notesStatus").textContent="Saved on this device."}
+document.getElementById("notes").value=notes;render();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
+</body></html>
